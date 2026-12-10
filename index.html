@@ -401,6 +401,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media (prefers-reduced-motion: reduce) { .logo-word .l { animation: none; } }
 
+
+/* ---------- treefort feature ---------- */
+.fest { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 56px); align-items: center;
+  padding-block: 8px 12px; }
+.fest-poster { display: block; transform: rotate(-2deg); transition: transform .3s cubic-bezier(.3,1.5,.5,1); position: relative; }
+.fest-poster:hover { transform: rotate(0deg) scale(1.02); }
+.fest-poster img { display: block; width: 100%; max-width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--pop); }
+.fest-poster::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; margin-left: -45px;
+  background: rgba(255, 77, 148, .6); transform: rotate(-3deg); z-index: 1; }
+.fest-info { min-width: 0; }
+.fest-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px; padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.fest-kicker .win-star { color: var(--pop); }
+.fest-title { margin: 0 0 18px; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1; transform: rotate(-1.5deg); text-wrap: balance; }
+.fest-facts { margin: 0 0 18px; display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.fest-facts div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.fest-facts dt { margin: 0; }
+.fest-facts dd { margin: 0; font-size: var(--step-1); font-weight: 500; }
+.fest .fest-note { margin: 0 0 4px; }
+@media (max-width: 820px) {
+  .fest { grid-template-columns: minmax(0, 1fr); }
+  .fest-poster { max-width: 420px; margin-inline: auto; width: calc(100% - 16px); }
+}
+
 /* ---------- footer ---------- */
 footer .wrap { padding-block: 28px 36px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
@@ -654,18 +678,22 @@ h2::after {
   <section>
     <div class="wrap">
       <div class="section-head"><h2>Upcoming</h2></div>
-      <ol class="shows upcoming">
-        <li>
-          <time class="date date-yr" datetime="2027-03-31"><span class="mo">Mar–Apr</span><span class="dy">’27</span></time>
-          <div class="what">
-            <p class="label eyebrow">Mar 31 – Apr 4, 2027 · set time TBA</p>
-            <p class="bill"><strong>Treefort Music Fest</strong></p>
-            <p class="fest-note">We won our spot with the Judges’ Choice award at Battle of the Bands. See you in Boise!</p>
-            <a class="btn btn-small tix" href="https://treefortmusicfest.com/ticket-info/" target="_blank" rel="noopener">Get Treefort tickets →</a>
-          </div>
-          <p class="where">Treefort<br><span class="label">Boise, Idaho</span></p>
-        </li>
-      </ol>
+      <article class="fest">
+        <a class="fest-poster" href="https://treefortmusicfest.com/ticket-info/" target="_blank" rel="noopener">
+          <img src="img/treefort-poster.jpg" alt="Treefort Music Fest announcement poster for Floor Guy: the band's black-and-white photo inside a planet ringed by orbits, with 'Downtown Boise Idaho, March 31 – April 4' along the bottom." width="960" height="1200" loading="lazy">
+        </a>
+        <div class="fest-info">
+          <p class="fest-kicker"><span class="win-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></svg></span>Officially on the lineup</p>
+          <h3 class="fest-title">Treefort Music Fest</h3>
+          <dl class="fest-facts">
+            <div><dt class="label">When</dt><dd>Mar 31 – Apr 4, 2027</dd></div>
+            <div><dt class="label">Where</dt><dd>Downtown Boise, Idaho</dd></div>
+            <div><dt class="label">Our set</dt><dd>Day and stage TBA</dd></div>
+          </dl>
+          <p class="fest-note">We won our spot with the Judges’ Choice award at Battle of the Bands. Come find us in Boise!</p>
+          <a class="btn tix" href="https://treefortmusicfest.com/ticket-info/" target="_blank" rel="noopener">Get Treefort tickets →</a>
+        </div>
+      </article>
       <div class="section-head" style="margin-top:clamp(48px,7vw,80px)"><h2>Past shows</h2><span class="label">2026</span></div>
       <ol class="shows">
         <li>
