@@ -214,6 +214,11 @@ h2 {
 
 /* ---------- photos ---------- */
 .gallery { column-count: 3; column-gap: 14px; }
+.gallery-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 16px; }
+.gallery + .gallery-head { margin-top: clamp(40px, 6vw, 64px); }
+.gallery-title { margin: 0; font-family: var(--display); font-size: var(--step-2); line-height: 1.1; }
+.gallery-head .label { margin: 0; }
+.gh-win { color: var(--ink); background: linear-gradient(transparent 55%, var(--pop) 55%); padding-inline: 2px; }
 .shot {
   display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0;
   background: var(--paper-2); cursor: zoom-in; break-inside: avoid; overflow: hidden;
@@ -713,6 +718,26 @@ h2::after {
   <section>
     <div class="wrap">
       <div class="section-head"><h2>Photos</h2><span class="label hint-desk">Tap a photo to see it big</span><span class="label hint-phone">Swipe for more, tap to enlarge</span></div>
+      <div class="gallery-head">
+        <p class="gallery-title">Battle of the Bands</p>
+        <p class="label">Liberty Theatre, Hailey · Nov 21, 2026 · <span class="gh-win">Judges’ Choice</span></p>
+      </div>
+      <div class="gallery">
+        <button class="shot" type="button" data-full="img/botb-check.jpg"><img src="img/botb-check.jpg" alt="The four members of Floor Guy screaming with joy on stage, holding a giant $1,000 Judges' Choice Award check." width="1024" height="768" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-crowd.jpg"><img src="img/botb-crowd.jpg" alt="View from behind the drums at the Liberty Theatre: bass and acoustic guitar facing a standing crowd, a stage light flaring." width="1086" height="724" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-singer.jpg"><img src="img/botb-singer.jpg" alt="The singer laughing into the mic with an acoustic guitar, the drummer playing behind her." width="1086" height="724" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-steel.jpg"><img src="img/botb-steel.jpg" alt="The pedal steel player in a denim jacket and corduroy cap, eyes down on the strings." width="1086" height="724" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-bass.jpg"><img src="img/botb-bass.jpg" alt="The bass player in a fuzzy hat with sunglasses perched on top and a tweed blazer, smiling at the camera." width="1086" height="724" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-drums.jpg"><img src="img/botb-drums.jpg" alt="The drummer mid-song in a tank top, sunglasses pushed up in her hair." width="724" height="1086" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-singalong.jpg"><img src="img/botb-singalong.jpg" alt="The singer at the mic while a line of friends stands arm in arm behind her on stage." width="1086" height="724" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-bass2.jpg"><img src="img/botb-bass2.jpg" alt="The bass player looking down at his red bass, the green exit sign glowing behind him." width="724" height="1086" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-four.jpg"><img src="img/botb-four.jpg" alt="The four band members sitting in a row at the edge of the stage, the drum kit behind them." width="1024" height="768" loading="lazy"></button>
+        <button class="shot" type="button" data-full="img/botb-stage.jpg"><img src="img/botb-stage.jpg" alt="Wide view of the whole band on the Liberty Theatre stage under a mirror ball." width="665" height="1182" loading="lazy"></button>
+      </div>
+      <div class="gallery-head">
+        <p class="gallery-title">Around the valley</p>
+        <p class="label">House shows, Halloween, Monkey Fest and more</p>
+      </div>
       <div class="gallery">
         <button class="shot" type="button" data-full="img/crowd-stage.jpg"><img src="img/crowd-stage.jpg" alt="Floor Guy on stage at Salted Sprig under blue and orange light, a packed crowd in front holding up phones." width="1600" height="1066" loading="lazy"></button>
         <button class="shot" type="button" data-full="img/singer-chandelier.jpg"><img src="img/singer-chandelier.jpg" alt="The singer turning toward the band mid-song with an acoustic guitar, a crystal chandelier hanging above her." width="1066" height="1600" loading="lazy"></button>
@@ -830,7 +855,7 @@ h2::after {
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <div class="lb-top">
-    <span class="lb-count" id="lb-count">1 / 10</span>
+    <span class="lb-count" id="lb-count">1 / 20</span>
     <button class="lb-btn" type="button" id="lb-close" aria-label="Close photo viewer">Close</button>
   </div>
   <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt=""></div>
@@ -1326,4 +1351,5 @@ h2::after {
   window.addEventListener('hashchange', pick);
 })();
 </script>
+
 </body></html>
